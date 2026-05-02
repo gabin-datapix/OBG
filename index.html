@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>O Bistrot Gourmand · Sautron — Cuisine maison, ardoise du jour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Infant:wght@400;500;600&family=Caveat:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  /* ============================================================
+     O BISTROT GOURMAND — DESIGN TOKENS
+     ============================================================ */
+  :root {
+    --obg-teal:           #1F6E73;
+    --obg-teal-deep:      #154E52;
+    --obg-teal-ink:       #0E3539;
+    --obg-teal-soft:      #3F8C90;
+    --obg-teal-mist:      #C9DEDF;
+
+    --obg-cream:          #F6EFE2;
+    --obg-cream-deep:     #ECE2CD;
+    --obg-paper:          #FBF7EE;
+
+    --obg-copper:         #B5683C;
+    --obg-copper-deep:    #8E4B27;
+    --obg-bordeaux:       #6B1F2A;
+    --obg-mustard:        #C8973A;
+
+    --obg-olive:          #6B7A3A;
+
+    --obg-ink:            #1A1714;
+    --obg-ink-soft:       #3D3833;
+    --obg-stone-700:      #5C544B;
+    --obg-stone-500:      #8A8278;
+    --obg-stone-300:      #C9C2B6;
+    --obg-chalk:          #FAFAF7;
+
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-serif:   "Cormorant Infant", "Cormorant Garamond", Georgia, serif;
+    --font-sans:    "Inter", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    --font-script:  "Caveat", cursive;
+
+    --shadow-1: 0 1px 2px rgba(26,23,20,0.06);
+    --shadow-2: 0 4px 14px rgba(26,23,20,0.08), 0 1px 2px rgba(26,23,20,0.05);
+    --shadow-3: 0 14px 40px rgba(26,23,20,0.14), 0 2px 6px rgba(26,23,20,0.08);
+
+    --ease-out:  cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--obg-cream); color: var(--obg-ink); overflow-x: hidden;
+    font-family: var(--font-serif); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--obg-teal); color: var(--obg-chalk); }
+
+  /* ============================================================
+     UTILITIES
+     ============================================================ */
+  .eye {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+    letter-spacing: .26em; text-transform: uppercase; color: var(--obg-stone-700);
+    white-space: nowrap;
+  }
+  .eye::before { content: ""; width: 28px; height: 1px; background: var(--obg-copper); }
+  .eye.on-dark { color: rgba(250,250,247,.7); }
+  .eye.on-dark::before { background: var(--obg-mustard); }
+
+  /* ============================================================
+     HEADER
+     ============================================================ */
+  .header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 56px;
+    background: rgba(246,239,226,0);
+    transition: padding 240ms var(--ease-out), background 240ms var(--ease-out),
+                box-shadow 240ms var(--ease-out), border-color 240ms var(--ease-out);
+    border-bottom: 1px solid transparent;
+  }
+  .header.scrolled {
+    padding: 12px 56px;
+    background: rgba(246,239,226,.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: var(--obg-stone-300);
+  }
+  .header.over-dark:not(.scrolled) .nav-link,
+  .header.over-dark:not(.scrolled) .brand-name,
+  .header.over-dark:not(.scrolled) .brand-sub,
+  .header.over-dark:not(.scrolled) .header-cta { color: var(--obg-chalk); }
+  .header.over-dark:not(.scrolled) .header-cta { border-color: rgba(250,250,247,.5); }
+  .header.over-dark:not(.scrolled) .header-cta:hover { background: rgba(250,250,247,.12); border-color: var(--obg-chalk); }
+  .header.over-dark:not(.scrolled) .brand-mark { background: rgba(250,250,247,.14); }
+
+  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--obg-teal-ink); white-space: nowrap; }
+  .brand-mark {
+    background: var(--obg-teal); color: var(--obg-chalk);
+    width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 500; font-size: 16px; letter-spacing: .08em;
+    transition: background 240ms var(--ease-out);
+  }
+  .brand-full { display: flex; flex-direction: column; gap: 3px; line-height: 1; }
+  .brand-name { font-family: var(--font-display); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+  .brand-sub { font-family: var(--font-serif); font-style: italic; font-size: 12px; color: var(--obg-stone-700); white-space: nowrap; }
+  .nav { display: flex; gap: 32px; }
+  .nav-link {
+    font-family: var(--font-sans); font-size: 12px; font-weight: 500; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--obg-ink-soft); text-decoration: none; white-space: nowrap;
+    transition: color 140ms var(--ease-out);
+  }
+  .nav-link:hover { color: var(--obg-copper-deep); }
+  .header-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--obg-teal-ink); text-decoration: none;
+    padding: 11px 18px; border: 1px solid var(--obg-teal-ink); border-radius: 2px; white-space: nowrap;
+    transition: all 240ms var(--ease-out);
+  }
+  .header-cta:hover { background: var(--obg-teal-ink); color: var(--obg-chalk); }
+  .header-cta svg { width: 14px; height: 14px; }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero {
+    position: relative; min-height: 100vh; padding: 120px 56px 80px;
+    background:
+      radial-gradient(ellipse 120% 100% at 50% 40%, rgba(31,110,115,.78) 0%, rgba(14,53,57,.92) 100%),
+      url('images/hero/hero.png') center/cover no-repeat;
+    color: var(--obg-chalk);
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: .08; z-index: 1;
+    background-image: radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+  .hero-rule {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 1px; height: 56%; background: rgba(250,250,247,.18); z-index: 2;
+  }
+  .hero-rule.left { left: 56px; }
+  .hero-rule.right { right: 56px; }
+  .hero-rule::before, .hero-rule::after {
+    content: ""; position: absolute; left: 50%;
+    width: 7px; height: 7px; border: 1px solid rgba(250,250,247,.3);
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .hero-rule::before { top: -4px; }
+  .hero-rule::after { bottom: -4px; }
+
+  .hero-inner { position: relative; z-index: 3; width: 100%; max-width: 1280px; margin: 0 auto; text-align: center; }
+
+  .hero-tagline {
+    display: inline-flex; gap: 18px; align-items: center;
+    font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+    letter-spacing: .34em; text-transform: uppercase; color: rgba(250,250,247,.7);
+    margin-bottom: 56px;
+  }
+  .hero-tagline span { white-space: nowrap; }
+  .hero-tagline .pip { width: 4px; height: 4px; background: var(--obg-mustard); border-radius: 999px; }
+
+  .hero-mark {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(140px, 22vw, 320px); line-height: .85; letter-spacing: .04em;
+    margin: 0; color: var(--obg-chalk);
+    text-shadow: 0 4px 30px rgba(0,0,0,.25);
+  }
+
+  .hero-name-row {
+    display: flex; align-items: center; justify-content: center; gap: 28px;
+    margin: 32px auto 0;
+  }
+  .hero-name-row .line { flex: 0 0 70px; height: 1px; background: rgba(250,250,247,.4); }
+  .hero-name {
+    font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px);
+    letter-spacing: .32em; text-transform: uppercase; color: var(--obg-chalk); white-space: nowrap;
+  }
+
+  .hero-tag {
+    font-family: var(--font-serif); font-style: italic; font-size: clamp(20px, 1.8vw, 24px);
+    line-height: 1.5; color: rgba(250,250,247,.92);
+    margin: 36px auto 44px; max-width: 580px;
+  }
+  .hero-tag em { color: var(--obg-mustard); font-style: italic; }
+
+  .hero-cta-row { display: flex; gap: 14px; justify-content: center; margin-bottom: 60px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: .18em;
+    text-transform: uppercase; padding: 17px 30px; border-radius: 2px; border: 0;
+    white-space: nowrap; cursor: pointer; text-decoration: none; display: inline-flex;
+    align-items: center; gap: 10px; transition: all 240ms var(--ease-out);
+  }
+  .btn-mustard { background: var(--obg-mustard); color: var(--obg-teal-ink); }
+  .btn-mustard:hover { background: #B8862E; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .btn-ghost-on-dark { background: transparent; color: var(--obg-chalk); border: 1px solid rgba(250,250,247,.45); }
+  .btn-ghost-on-dark:hover { background: rgba(250,250,247,.08); border-color: var(--obg-chalk); }
+  .btn-primary { background: var(--obg-teal); color: var(--obg-chalk); }
+  .btn-primary:hover { background: var(--obg-teal-deep); transform: translateY(-1px); box-shadow: var(--shadow-2); }
+  .btn-secondary { background: transparent; color: var(--obg-teal-ink); border: 1px solid var(--obg-teal-ink); }
+  .btn-secondary:hover { background: var(--obg-teal-ink); color: var(--obg-chalk); }
+
+  .hero-meta {
+    display: inline-flex; gap: 18px; align-items: center;
+    font-family: var(--font-sans); font-size: 11px; letter-spacing: .18em;
+    text-transform: uppercase; color: rgba(250,250,247,.7);
+    flex-wrap: wrap; justify-content: center;
+  }
+  .hero-meta > span:not(.dot) { white-space: nowrap; }
+  .hero-meta .dot { opacity: .5; }
+  .hero-meta strong { color: var(--obg-chalk); font-weight: 600; }
+
+  .hero-scroll {
+    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+    z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .hero-scroll .arrow {
+    width: 1px; height: 36px; background: rgba(250,250,247,.4);
+    animation: scrollArrow 2.4s var(--ease-soft) infinite;
+  }
+  @keyframes scrollArrow {
+    0%, 100% { transform: scaleY(.4); transform-origin: top; opacity: .3; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+
+  /* ============================================================
+     RIBBON
+     ============================================================ */
+  .ribbon {
+    background: var(--obg-teal-ink); color: var(--obg-cream);
+    padding: 18px 0; overflow: hidden;
+    border-top: 1px solid rgba(250,250,247,.08); border-bottom: 1px solid rgba(250,250,247,.08);
+  }
+  .ribbon-track {
+    display: flex; gap: 56px; white-space: nowrap;
+    animation: marquee 40s linear infinite;
+    font-family: var(--font-display); font-size: 18px; letter-spacing: .26em; text-transform: uppercase;
+  }
+  .ribbon-track > span { display: inline-flex; align-items: center; gap: 56px; }
+  .ribbon-track .star { color: var(--obg-mustard); font-size: 14px; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ============================================================
+     ARDOISE
+     ============================================================ */
+  .ardoise-section { padding: 140px 56px 120px; max-width: 1280px; margin: 0 auto; }
+  .ardoise-head {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 40px; align-items: end;
+    margin-bottom: 60px;
+  }
+  .ardoise-head .left, .ardoise-head .right {
+    font-family: var(--font-serif); font-style: italic; font-size: 16px;
+    color: var(--obg-stone-700); line-height: 1.6;
+  }
+  .ardoise-head .right { text-align: right; }
+  .ardoise-head .center {
+    text-align: center; font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(48px, 6vw, 84px); letter-spacing: .04em; text-transform: uppercase;
+    color: var(--obg-teal-ink); line-height: .95;
+  }
+  .ardoise-head .center .ital {
+    font-family: var(--font-serif); font-style: italic; text-transform: none;
+    font-size: .55em; letter-spacing: 0; color: var(--obg-copper-deep);
+    display: block; margin-top: 6px; font-weight: 500;
+  }
+  .slate-wrap {
+    position: relative; padding: 36px;
+    background: linear-gradient(180deg, #5C3F22 0%, #3D2814 100%);
+    box-shadow: var(--shadow-3);
+  }
+  .slate {
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 25%, rgba(255,255,255,.06) 0%, transparent 60%),
+      linear-gradient(160deg, #143F42 0%, #0E3539 60%, #0A2A2D 100%);
+    color: var(--obg-chalk); padding: 64px 56px; border-radius: 2px;
+    box-shadow: inset 0 0 100px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.04);
+    position: relative; overflow: hidden;
+  }
+  .slate::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 5% 95%, rgba(250,250,247,.06), transparent 35%),
+      radial-gradient(circle at 95% 5%, rgba(250,250,247,.04), transparent 30%);
+  }
+  .slate-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 56px; position: relative; }
+  .slate-divider {
+    width: 1px; background: linear-gradient(180deg,
+      transparent 0%, rgba(250,250,247,.3) 20%, rgba(250,250,247,.3) 80%, transparent 100%);
+  }
+  .slate-date {
+    font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .3em;
+    text-transform: uppercase; color: var(--obg-mustard); margin-bottom: 28px; text-align: center;
+  }
+  .slate-section { margin-bottom: 32px; }
+  .slate-section:last-child { margin-bottom: 0; }
+  .slate-label {
+    font-family: var(--font-display); font-size: 13px;
+    letter-spacing: .32em; text-transform: uppercase; color: var(--obg-mustard);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+  }
+  .slate-label::after { content: ""; flex: 1; height: 1px; background: rgba(200,151,58,.25); }
+  .slate-line {
+    font-family: var(--font-script); font-size: 28px; font-weight: 600;
+    color: var(--obg-chalk); line-height: 1.5; margin-bottom: 10px; transform: rotate(-.4deg);
+  }
+  .slate-line:nth-child(even) { transform: rotate(.3deg); }
+  .slate-line.subtle { font-size: 22px; color: rgba(250,250,247,.7); font-weight: 400; }
+  .slate-line .price {
+    font-family: var(--font-display); font-style: italic; color: var(--obg-mustard);
+    font-size: 22px; margin-left: 8px;
+  }
+  .slate-formulas {
+    margin-top: 44px; padding-top: 28px; border-top: 1px dashed rgba(250,250,247,.25);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center;
+  }
+  .formula strong {
+    font-family: var(--font-display); font-weight: 500; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--obg-mustard); font-size: 11px;
+    display: block; margin-bottom: 4px;
+  }
+  .formula .price-big {
+    font-family: var(--font-display); font-style: italic; font-size: 28px; color: var(--obg-chalk);
+  }
+  .ardoise-foot {
+    text-align: center; margin-top: 32px;
+    font-family: var(--font-serif); font-style: italic; font-size: 16px; color: var(--obg-stone-700);
+  }
+  .ardoise-foot a { color: var(--obg-copper-deep); }
+
+  /* Photo ardoise réelle */
+  .ardoise-photo-wrap {
+    display: flex; justify-content: center;
+  }
+  .ardoise-photo-wrap img {
+    max-height: 680px; width: auto; max-width: 100%;
+    transform: rotate(-0.6deg);
+    box-shadow: var(--shadow-3);
+  }
+
+  /* ============================================================
+     SIGNATURES
+     ============================================================ */
+  .signatures {
+    padding: 120px 56px;
+    background: linear-gradient(180deg, var(--obg-cream) 0%, var(--obg-paper) 100%);
+  }
+  .signatures-inner { max-width: 1280px; margin: 0 auto; }
+  .signatures-head {
+    display: flex; align-items: end; justify-content: space-between; gap: 40px;
+    margin-bottom: 56px; flex-wrap: wrap;
+  }
+  .signatures-title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(44px, 5vw, 72px); letter-spacing: .03em; text-transform: uppercase;
+    color: var(--obg-teal-ink); line-height: .95; margin: 14px 0 0; max-width: 720px;
+  }
+  .signatures-title em {
+    font-family: var(--font-serif); font-style: italic; text-transform: none;
+    color: var(--obg-copper-deep); font-weight: 500; letter-spacing: 0;
+  }
+  .signatures-sub {
+    font-family: var(--font-serif); font-size: 18px; font-style: italic;
+    color: var(--obg-stone-700); max-width: 380px; line-height: 1.5;
+  }
+  .sig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .sig {
+    background: var(--obg-paper); border: 1px solid var(--obg-stone-300);
+    transition: all 280ms var(--ease-out); position: relative;
+  }
+  .sig:hover { border-color: var(--obg-ink-soft); transform: translateY(-3px); box-shadow: var(--shadow-2); }
+  .sig-num {
+    position: absolute; top: 16px; left: 18px; z-index: 2; white-space: nowrap;
+    font-family: var(--font-display); font-style: italic; font-size: 14px;
+    color: var(--obg-chalk); background: rgba(14,53,57,.85);
+    padding: 4px 10px; border-radius: 999px; letter-spacing: .12em;
+  }
+  .sig-photo {
+    aspect-ratio: 4/3; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background-size: cover; background-position: center;
+  }
+  .sig-photo .ph {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: rgba(14,53,57,.45);
+    font-family: var(--font-sans); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .sig-photo.p1 { background: url('images/plats/burger.png') center/cover; }
+  .sig-photo.p2 { background: url('images/plats/tartare.png') center/cover; }
+  .sig-photo.p3 { background: url('images/plats/figue+fromage.png') center/cover; }
+  .sig-body { padding: 24px 26px 28px; }
+  .sig-tag {
+    display: inline-block; font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--obg-copper-deep);
+    background: rgba(181,104,60,.12); padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .sig-title {
+    font-family: var(--font-display); font-size: 26px; font-weight: 500;
+    letter-spacing: .04em; text-transform: uppercase; color: var(--obg-teal-ink);
+    margin: 0 0 10px; line-height: 1.05;
+  }
+  .sig-desc {
+    font-family: var(--font-serif); font-size: 16px; line-height: 1.55;
+    color: var(--obg-stone-700); margin: 0 0 18px;
+  }
+  .sig-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 14px; border-top: 1px dotted var(--obg-stone-300);
+    font-family: var(--font-serif); font-style: italic; font-size: 14px; color: var(--obg-stone-700);
+  }
+  .sig-meta .price {
+    font-family: var(--font-display); font-style: italic; font-size: 20px; color: var(--obg-bordeaux);
+  }
+
+  /* ============================================================
+     STORY
+     ============================================================ */
+  .story { padding: 140px 56px; background: var(--obg-cream); position: relative; overflow: hidden; }
+  .story::before {
+    content: "O"; position: absolute; top: -120px; right: -80px;
+    font-family: var(--font-display); font-size: 640px; font-weight: 500;
+    color: var(--obg-teal); opacity: .045; line-height: 1; pointer-events: none; z-index: 0;
+  }
+  .story-inner {
+    max-width: 1180px; margin: 0 auto; position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 80px; align-items: center;
+  }
+  .story-photo {
+    aspect-ratio: 4/5; position: relative;
+    background: url('images/plats/repas.png') center/cover;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(250,250,247,.4);
+    font-family: var(--font-sans); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    box-shadow: var(--shadow-3);
+  }
+  .story-photo::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 60%, transparent 0%, rgba(0,0,0,.35) 100%);
+  }
+  .story-photo .badge {
+    position: absolute; top: 24px; left: 24px;
+    background: var(--obg-mustard); color: var(--obg-teal-ink);
+    padding: 8px 14px; font-family: var(--font-display); font-style: italic; font-size: 14px;
+    letter-spacing: .04em; z-index: 2; white-space: nowrap;
+  }
+  .story-title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(48px, 6vw, 80px); letter-spacing: .03em; text-transform: uppercase;
+    color: var(--obg-teal-ink); line-height: .95; margin: 18px 0 32px;
+  }
+  .story-title em {
+    font-family: var(--font-serif); font-style: italic; text-transform: none;
+    color: var(--obg-copper-deep); font-weight: 500; letter-spacing: 0;
+  }
+  .story-copy p {
+    font-family: var(--font-serif); font-size: 19px; line-height: 1.7;
+    color: var(--obg-ink); margin: 0 0 18px; max-width: 540px;
+  }
+  .story-copy p:first-of-type::first-letter {
+    font-family: var(--font-display); font-size: 78px; font-weight: 500;
+    line-height: .85; float: left; padding: 6px 14px 0 0; color: var(--obg-copper-deep);
+  }
+  .story-signature { margin-top: 32px; display: flex; align-items: center; gap: 18px; }
+  .story-signature .script {
+    font-family: var(--font-script); font-size: 38px; color: var(--obg-copper-deep); line-height: 1;
+  }
+  .story-signature .role {
+    font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--obg-stone-500);
+  }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    max-width: 1180px; margin: 80px auto 0; padding: 36px 0;
+    border-top: 1px solid var(--obg-stone-300); border-bottom: 1px solid var(--obg-stone-300);
+    position: relative; z-index: 1;
+  }
+  .stat { text-align: center; padding: 0 24px; border-right: 1px dotted var(--obg-stone-300); }
+  .stat:last-child { border-right: 0; }
+  .stat .num {
+    font-family: var(--font-display); font-size: 56px; font-weight: 500;
+    color: var(--obg-teal-ink); line-height: 1; letter-spacing: .02em;
+  }
+  .stat .num em {
+    font-family: var(--font-serif); font-style: italic; font-size: .55em;
+    color: var(--obg-copper-deep); margin-left: 4px;
+  }
+  .stat .lbl {
+    font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--obg-stone-700); margin-top: 12px;
+  }
+
+  /* ============================================================
+     GALLERY
+     ============================================================ */
+  .gallery {
+    padding: 120px 56px; background: var(--obg-paper);
+    border-top: 1px solid var(--obg-stone-300); border-bottom: 1px solid var(--obg-stone-300);
+  }
+  .gallery-inner { max-width: 1280px; margin: 0 auto; }
+  .gallery-head {
+    display: flex; justify-content: space-between; align-items: end; gap: 40px;
+    margin-bottom: 56px; flex-wrap: wrap;
+  }
+  .gallery-title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(40px, 4.5vw, 64px); letter-spacing: .03em; text-transform: uppercase;
+    color: var(--obg-teal-ink); line-height: .95; margin: 14px 0 0;
+  }
+  .gallery-title em {
+    font-family: var(--font-serif); font-style: italic; text-transform: none;
+    color: var(--obg-copper-deep); font-weight: 500; letter-spacing: 0;
+  }
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 140px; gap: 14px;
+    grid-auto-flow: dense;
+  }
+  .ph-tile {
+    position: relative; overflow: hidden;
+    display: flex; align-items: end; padding: 18px;
+    color: rgba(250,250,247,.85);
+    font-family: var(--font-serif); font-style: italic; font-size: 14px;
+    transition: filter 480ms var(--ease-out), transform 480ms var(--ease-out);
+    cursor: pointer; background-size: cover; background-position: center;
+  }
+  .ph-tile::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,.55) 100%);
+  }
+  .ph-tile span { position: relative; z-index: 1; }
+  .ph-tile:hover { filter: saturate(1.15) brightness(1.03); transform: translateY(-2px); }
+  .ph-1 { grid-column: span 3; grid-row: span 3; background: url('images/galerie/vue parking 2.png') center/cover; }
+  .ph-2 { grid-column: span 3; grid-row: span 2; background: url('images/galerie/Terrasse.png') center/cover; }
+  .ph-3 { grid-column: span 2; grid-row: span 2; background: url('images/galerie/Bar interieur .png') center/cover; }
+  .ph-4 { grid-column: span 2; grid-row: span 1; background: url('images/plats/salade.png') center/cover; }
+  .ph-5 { grid-column: span 3; grid-row: span 2; background: url('images/plats/poisson.png') center/cover; }
+  .ph-6 { grid-column: span 3; grid-row: span 2; background: url('images/galerie/vue parking.png') center/cover; }
+
+  /* ============================================================
+     TESTIMONIALS
+     ============================================================ */
+  .testimonials {
+    padding: 140px 56px; background: var(--obg-teal-ink); color: var(--obg-cream);
+    position: relative; overflow: hidden;
+  }
+  .testimonials::before {
+    content: "\201C"; position: absolute; top: -160px; left: 56px;
+    font-family: var(--font-display); font-size: 480px; line-height: 1;
+    color: var(--obg-chalk); opacity: .045; font-weight: 500; pointer-events: none;
+  }
+  .test-inner { max-width: 1180px; margin: 0 auto; position: relative; }
+  .test-head { text-align: center; margin-bottom: 72px; }
+  .test-title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(40px, 5vw, 64px); letter-spacing: .03em; text-transform: uppercase;
+    color: var(--obg-chalk); line-height: .95; margin: 18px 0 0;
+  }
+  .test-title em {
+    font-family: var(--font-serif); font-style: italic; text-transform: none;
+    color: var(--obg-mustard); font-weight: 500; letter-spacing: 0;
+  }
+  .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .test {
+    background: rgba(250,250,247,.04); border: 1px solid rgba(250,250,247,.1);
+    padding: 32px 30px; position: relative;
+  }
+  .test:nth-child(2) { background: rgba(200,151,58,.08); border-color: rgba(200,151,58,.25); }
+  .test-stars { display: flex; gap: 4px; margin-bottom: 20px; color: var(--obg-mustard); font-size: 14px; }
+  .test-quote {
+    font-family: var(--font-serif); font-style: italic; font-size: 19px;
+    line-height: 1.6; color: var(--obg-chalk); margin: 0 0 24px;
+  }
+  .test-attr {
+    display: flex; align-items: center; gap: 14px;
+    padding-top: 18px; border-top: 1px dotted rgba(250,250,247,.2);
+  }
+  .test-attr-text { min-width: 0; flex: 1; }
+  .test-avatar {
+    width: 40px; height: 40px; border-radius: 999px;
+    background: var(--obg-mustard); color: var(--obg-teal-ink);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 500; font-size: 14px; flex-shrink: 0;
+  }
+  .test-name {
+    font-family: var(--font-display); font-size: 13px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--obg-chalk);
+  }
+  .test-when {
+    font-family: var(--font-serif); font-style: italic; font-size: 13px;
+    color: rgba(250,250,247,.6); margin-top: 2px;
+  }
+  .test-source {
+    text-align: center; margin-top: 56px;
+    font-family: var(--font-sans); font-size: 11px; letter-spacing: .2em;
+    text-transform: uppercase; color: rgba(250,250,247,.5);
+  }
+  .test-source strong { color: var(--obg-mustard); font-weight: 600; }
+
+  /* ============================================================
+     PRACTICAL
+     ============================================================ */
+  .practical { padding: 0; display: grid; grid-template-columns: 1fr 1fr; background: var(--obg-cream); }
+  .prac-col { padding: 100px 64px; }
+  .prac-col.hours-col { background: var(--obg-paper); border-right: 1px solid var(--obg-stone-300); }
+  .prac-col.map-col {
+    background: linear-gradient(160deg, #1F6E73 0%, #0E3539 100%);
+    color: var(--obg-chalk); position: relative; overflow: hidden;
+  }
+  .prac-title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(36px, 4vw, 56px); letter-spacing: .03em; text-transform: uppercase;
+    line-height: .95; margin: 14px 0 32px;
+  }
+  .hours-col .prac-title { color: var(--obg-teal-ink); }
+  .hours-col .prac-title em {
+    font-family: var(--font-serif); font-style: italic; text-transform: none;
+    color: var(--obg-copper-deep); font-weight: 500; letter-spacing: 0;
+  }
+  .map-col .prac-title { color: var(--obg-chalk); }
+  .map-col .prac-title em {
+    font-family: var(--font-serif); font-style: italic; text-transform: none;
+    color: var(--obg-mustard); font-weight: 500; letter-spacing: 0;
+  }
+  .hours-table-2 {
+    width: 100%; border-collapse: collapse;
+    font-family: var(--font-serif); font-size: 18px; max-width: 460px;
+  }
+  .hours-table-2 td { padding: 14px 0; border-bottom: 1px dotted var(--obg-stone-500); }
+  .hours-table-2 td:last-child { text-align: right; }
+  .hours-table-2 tr.featured td { color: var(--obg-bordeaux); font-style: italic; font-weight: 500; }
+  .hours-table-2 tr.featured td:first-child::before { content: "♦ "; color: var(--obg-copper); font-style: normal; }
+  .hours-table-2 .muted { color: var(--obg-stone-500); font-style: italic; }
+  .reservation-box {
+    margin-top: 36px; padding: 24px; background: var(--obg-cream);
+    border: 1px solid var(--obg-stone-300); max-width: 460px;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .reservation-box .icon {
+    width: 48px; height: 48px; flex-shrink: 0; background: var(--obg-teal); color: var(--obg-chalk);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .reservation-box .copy {
+    font-family: var(--font-serif); font-size: 15px; line-height: 1.5; color: var(--obg-stone-700); flex: 1;
+  }
+  .reservation-box a {
+    font-family: var(--font-display); font-size: 22px; font-style: italic;
+    color: var(--obg-bordeaux); text-decoration: none; display: block;
+  }
+  .map-embed {
+    margin-top: 32px; aspect-ratio: 5/4; position: relative; overflow: hidden;
+    border: 1px solid rgba(250,250,247,.18);
+    box-shadow: 0 8px 32px rgba(0,0,0,.3);
+  }
+  .map-embed iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;
+    filter: saturate(.85) contrast(1.05);
+  }
+  .address-block { font-family: var(--font-serif); font-size: 18px; line-height: 1.6; max-width: 460px; }
+  .address-block .street {
+    font-family: var(--font-display); font-size: 22px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--obg-chalk); display: block; margin-bottom: 4px;
+  }
+  .address-block .city { color: rgba(250,250,247,.7); font-style: italic; }
+  .map-actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+
+  /* ============================================================
+     NEWSLETTER
+     ============================================================ */
+  .newsletter {
+    padding: 100px 56px; background: var(--obg-cream);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .newsletter::before, .newsletter::after {
+    content: ""; position: absolute; top: 50%; transform: translateY(-50%);
+    width: 80px; height: 80px;
+    background: repeating-linear-gradient(45deg,
+      var(--obg-teal) 0 6px, transparent 6px 12px,
+      rgba(31,110,115,.4) 12px 18px, transparent 18px 24px);
+    opacity: .25;
+  }
+  .newsletter::before { left: 56px; }
+  .newsletter::after { right: 56px; }
+  .news-inner { max-width: 580px; margin: 0 auto; position: relative; }
+  .news-title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(32px, 3.6vw, 48px); letter-spacing: .03em; text-transform: uppercase;
+    color: var(--obg-teal-ink); line-height: 1; margin: 18px 0 16px;
+  }
+  .news-title em {
+    font-family: var(--font-serif); font-style: italic; text-transform: none;
+    color: var(--obg-copper-deep); font-weight: 500; letter-spacing: 0;
+  }
+  .news-sub {
+    font-family: var(--font-serif); font-size: 17px; font-style: italic;
+    color: var(--obg-stone-700); margin: 0 0 32px;
+  }
+  .news-form {
+    display: flex; max-width: 480px; margin: 0 auto;
+    border: 1px solid var(--obg-teal-ink); background: var(--obg-paper);
+  }
+  .news-form input {
+    flex: 1; border: 0; padding: 16px 20px; background: transparent;
+    font-family: var(--font-serif); font-size: 16px; color: var(--obg-ink); outline: 0;
+  }
+  .news-form input::placeholder { color: var(--obg-stone-500); font-style: italic; }
+  .news-form button {
+    border: 0; background: var(--obg-teal-ink); color: var(--obg-chalk);
+    padding: 0 24px; font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+    letter-spacing: .18em; text-transform: uppercase; cursor: pointer;
+    transition: background 240ms var(--ease-out);
+  }
+  .news-form button:hover { background: var(--obg-copper-deep); }
+  .news-fine {
+    margin-top: 14px; font-family: var(--font-sans); font-size: 11px;
+    letter-spacing: .1em; color: var(--obg-stone-500);
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  .footer { background: var(--obg-teal-ink); color: rgba(250,250,247,.85); padding: 80px 56px 28px; }
+  .footer-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 56px;
+    padding-bottom: 56px; border-bottom: 1px solid rgba(250,250,247,.15);
+  }
+  .footer-mark {
+    font-family: var(--font-display); font-size: 64px; font-weight: 500;
+    letter-spacing: .08em; color: var(--obg-chalk); line-height: 1;
+  }
+  .footer-name {
+    font-family: var(--font-display); font-size: 16px; letter-spacing: .2em;
+    text-transform: uppercase; margin-top: 14px;
+  }
+  .footer-sub { font-family: var(--font-serif); font-style: italic; color: rgba(250,250,247,.6); margin-top: 6px; }
+  .footer-claim {
+    margin-top: 24px; font-family: var(--font-serif); font-style: italic;
+    font-size: 15px; line-height: 1.55; color: rgba(250,250,247,.7); max-width: 280px;
+  }
+  .footer-col h4 {
+    font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--obg-mustard); margin: 0 0 16px;
+  }
+  .footer-col p { font-family: var(--font-serif); font-size: 16px; line-height: 1.6; margin: 0 0 12px; }
+  .footer-col a {
+    display: block; font-family: var(--font-serif); font-size: 16px; color: var(--obg-chalk);
+    text-decoration: none; padding: 4px 0; transition: color 140ms;
+  }
+  .footer-col a:hover { color: var(--obg-mustard); }
+  .footer-rule {
+    max-width: 1280px; margin: 24px auto 0;
+    display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    font-family: var(--font-sans); font-size: 11px; letter-spacing: .14em;
+    text-transform: uppercase; color: rgba(250,250,247,.5);
+  }
+
+  /* ============================================================
+     REVEAL ANIMATIONS
+     ============================================================ */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 720ms var(--ease-out), transform 720ms var(--ease-out); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .reveal.delay-1 { transition-delay: 80ms; }
+  .reveal.delay-2 { transition-delay: 160ms; }
+  .reveal.delay-3 { transition-delay: 240ms; }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 980px) {
+    .nav { display: none; }
+    .header, .hero, .ardoise-section, .signatures, .story, .gallery, .testimonials, .newsletter, .footer { padding-left: 24px; padding-right: 24px; }
+    .header.scrolled { padding-left: 24px; padding-right: 24px; }
+    .hero-rule { display: none; }
+    .ardoise-head { grid-template-columns: 1fr; gap: 12px; }
+    .ardoise-head .left, .ardoise-head .right { text-align: center; }
+    .slate-grid { grid-template-columns: 1fr; gap: 32px; }
+    .slate-divider { display: none; }
+    .slate-formulas { grid-template-columns: 1fr; }
+    .sig-grid, .test-grid { grid-template-columns: 1fr; }
+    .story-inner { grid-template-columns: 1fr; gap: 40px; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: 0; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 120px; }
+    .ph-1, .ph-2, .ph-3, .ph-5, .ph-6 { grid-column: span 2; grid-row: span 2; }
+    .ph-4 { grid-column: span 2; }
+    .practical { grid-template-columns: 1fr; }
+    .prac-col { padding: 64px 24px; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== HEADER ============== -->
+<header class="header over-dark" id="header">
+  <a href="#top" class="brand">
+    <span class="brand-mark">OBG</span>
+    <span class="brand-full">
+      <span class="brand-name">O Bistrot Gourmand</span>
+      <span class="brand-sub">Sautron · depuis 2015</span>
+    </span>
+  </a>
+  <nav class="nav">
+    <a href="#ardoise" class="nav-link">À l'ardoise</a>
+    <a href="#signatures" class="nav-link">Les signatures</a>
+    <a href="#story" class="nav-link">Le bistrot</a>
+    <a href="#gallery" class="nav-link">Photos</a>
+    <a href="#practical" class="nav-link">Nous trouver</a>
+  </nav>
+  <a href="tel:+33240947710" class="header-cta">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+    02 40 94 77 10
+  </a>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="hero" id="top">
+  <div class="hero-grain"></div>
+  <div class="hero-rule left"></div>
+  <div class="hero-rule right"></div>
+  <div class="hero-inner">
+    <div class="hero-tagline reveal in">
+      <span>Sautron · 44880</span>
+      <span class="pip"></span>
+      <span>Bistrot &amp; bar</span>
+      <span class="pip"></span>
+      <span>Depuis 2015</span>
+    </div>
+    <h1 class="hero-mark reveal in delay-1">OBG</h1>
+    <div class="hero-name-row reveal in delay-2">
+      <span class="line"></span>
+      <span class="hero-name">O Bistrot Gourmand</span>
+      <span class="line"></span>
+    </div>
+    <p class="hero-tag reveal in delay-3">
+      Le bistrot de quartier d'Olivia &amp; Olivier.<br/>
+      Cuisine maison, ardoise du jour, <em>accueil simple</em>.
+    </p>
+    <div class="hero-cta-row reveal in delay-3">
+      <a href="#ardoise" class="btn btn-mustard">Voir l'ardoise du jour →</a>
+      <a href="tel:+33240947710" class="btn btn-ghost-on-dark">Réserver · 02 40 94 77 10</a>
+    </div>
+    <div class="hero-meta reveal in delay-3">
+      <span><strong>Service midi</strong> · 11 h 45 → 14 h</span>
+      <span class="dot">·</span>
+      <span>Du <strong>lundi au vendredi</strong></span>
+      <span class="dot">·</span>
+      <span>14 rue de Bretagne</span>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="arrow"></div></div>
+</section>
+
+<!-- ============== RIBBON ============== -->
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track">
+    <span>
+      Cuisine maison <span class="star">✦</span>
+      Ardoise du jour <span class="star">✦</span>
+      Frites maison <span class="star">✦</span>
+      Buffet d'entrées à volonté <span class="star">✦</span>
+      Tartare au couteau <span class="star">✦</span>
+      Crème brûlée fève tonka <span class="star">✦</span>
+      Café au comptoir <span class="star">✦</span>
+    </span>
+    <span aria-hidden="true">
+      Cuisine maison <span class="star">✦</span>
+      Ardoise du jour <span class="star">✦</span>
+      Frites maison <span class="star">✦</span>
+      Buffet d'entrées à volonté <span class="star">✦</span>
+      Tartare au couteau <span class="star">✦</span>
+      Crème brûlée fève tonka <span class="star">✦</span>
+      Café au comptoir <span class="star">✦</span>
+    </span>
+  </div>
+</div>
+
+<!-- ============== ARDOISE ============== -->
+<section class="ardoise-section" id="ardoise">
+  <div class="ardoise-head">
+    <div class="left reveal">« On change tous les jours,<br/>selon le marché et l'envie. »</div>
+    <div class="center reveal delay-1">L'Ardoise<span class="ital">du jour</span></div>
+    <div class="right reveal delay-2">Buffet d'entrées à volonté,<br/>deux plats au choix, dessert.</div>
+  </div>
+  <div class="ardoise-photo-wrap reveal delay-1">
+    <img src="images/ardoise/menu.png" alt="L'ardoise du jour"/>
+  </div>
+  <p class="ardoise-foot reveal">
+    Mieux vaut réserver — on est complet rapidement le midi. <a href="tel:+33240947710">02 40 94 77 10</a>
+  </p>
+</section>
+
+<!-- ============== SIGNATURES ============== -->
+<section class="signatures" id="signatures">
+  <div class="signatures-inner">
+    <div class="signatures-head">
+      <div class="reveal">
+        <span class="eye">Les incontournables</span>
+        <h2 class="signatures-title">Trois <em>incontournables</em> qui reviennent toujours.</h2>
+      </div>
+      <p class="signatures-sub reveal delay-2">
+        Les habitués les commandent les yeux fermés.<br/>Les nouveaux les redécouvrent à chaque visite.
+      </p>
+    </div>
+    <div class="sig-grid">
+      <article class="sig reveal">
+        <div class="sig-num">N° 01</div>
+        <div class="sig-photo p1"></div>
+        <div class="sig-body">
+          <span class="sig-tag">★ Le plus commandé</span>
+          <h3 class="sig-title">Le burger maison</h3>
+          <p class="sig-desc">Bœuf charolais, comté affiné, oignons confits, sauce maison. Version végétarienne sauce cajun &amp; comté disponible.</p>
+          <div class="sig-meta"><span>Servi avec frites maison</span><span class="price">15 €</span></div>
+        </div>
+      </article>
+      <article class="sig reveal delay-1">
+        <div class="sig-num">N° 02</div>
+        <div class="sig-photo p2"></div>
+        <div class="sig-body">
+          <span class="sig-tag">✦ Préparé minute</span>
+          <h3 class="sig-title">Tartare au couteau</h3>
+          <p class="sig-desc">Bœuf coupé à la commande, assaisonné devant vous. Câpres, échalote, jaune d'œuf, condiments à votre goût.</p>
+          <div class="sig-meta"><span>Frites &amp; salade verte</span><span class="price">17 €</span></div>
+        </div>
+      </article>
+      <article class="sig reveal delay-2">
+        <div class="sig-num">N° 03</div>
+        <div class="sig-photo p3"></div>
+        <div class="sig-body">
+          <span class="sig-tag">✿ Fraîcheur du marché</span>
+          <h3 class="sig-title">Figues & fromage</h3>
+          <p class="sig-desc">Figues fraîches ouvertes, fromage blanc onctueux, filet de miel, thym du jardin. Simple, généreux, de saison.</p>
+          <div class="sig-meta"><span>Entrée ou dessert</span><span class="price">8,50 €</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============== STORY ============== -->
+<section class="story" id="story">
+  <div class="story-inner">
+    <div class="story-photo reveal">
+      <span class="badge">Olivia &amp; Olivier · 2015</span>
+    </div>
+    <div class="reveal delay-1">
+      <span class="eye">Le bistrot</span>
+      <h2 class="story-title">Chez les <em>Olives</em>.</h2>
+      <div class="story-copy">
+        <p>Olivia et Olivier vous accueillent au cœur de Sautron, à deux pas de l'église. Une grande salle, un comptoir en bois, et l'ardoise du jour au mur — c'est tout, et c'est largement suffisant.</p>
+        <p>On cuisine ce que le marché nous offre, sans manières. Les frites sont maison, le pain vient du voisin, le café se boit au comptoir le matin avec les habitués. On vous tutoie quand vous le voulez bien, et jamais avant.</p>
+        <p>Depuis 2015, on régale midi et matin. La carte change, l'ambiance ne bouge pas.</p>
+      </div>
+      <div class="story-signature">
+        <span class="script">— Olivia &amp; Olivier</span>
+        <span class="role">Patrons · Cuisine &amp; salle</span>
+      </div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat reveal"><div class="num">2015</div><div class="lbl">Année d'ouverture</div></div>
+    <div class="stat reveal delay-1"><div class="num">4,5<em>/5</em></div><div class="lbl">Sur 123 avis</div></div>
+    <div class="stat reveal delay-2"><div class="num">Maison</div><div class="lbl">100 % fait sur place</div></div>
+    <div class="stat reveal delay-3"><div class="num">5<em>j/7</em></div><div class="lbl">Lundi → vendredi</div></div>
+  </div>
+</section>
+
+<!-- ============== GALLERY ============== -->
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-head">
+      <div class="reveal">
+        <span class="eye">En images</span>
+        <h2 class="gallery-title">Un avant-goût <em>de la maison</em>.</h2>
+      </div>
+      <p class="signatures-sub reveal delay-1" style="max-width:340px">
+        La salle, l'ardoise, les plats du jour — quelques scènes de la vie au bistrot.
+      </p>
+    </div>
+    <div class="gallery-grid">
+      <div class="ph-tile ph-1 reveal"><span>La terrasse le soir</span></div>
+      <div class="ph-tile ph-2 reveal delay-1"><span>La terrasse en plein soleil</span></div>
+      <div class="ph-tile ph-3 reveal delay-2"><span>Le comptoir</span></div>
+      <div class="ph-tile ph-4 reveal"><span>Burrata du jour</span></div>
+      <div class="ph-tile ph-5 reveal delay-1"><span>Poisson du marché</span></div>
+      <div class="ph-tile ph-6 reveal delay-2"><span>14 rue de Bretagne</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== TESTIMONIALS ============== -->
+<section class="testimonials">
+  <div class="test-inner">
+    <div class="test-head">
+      <span class="eye on-dark">Les avis</span>
+      <h2 class="test-title">On parle de <em>nous</em>.</h2>
+    </div>
+    <div class="test-grid">
+      <article class="test reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">« Petit bistrot fort sympathique. Buffet froid en entrée, choix de deux plats du jour, superbe choix sur ardoise dessert. Le tout pour 12,50 — imbattable, et en plus délicieux. »</p>
+        <div class="test-attr">
+          <div class="test-avatar">RA</div>
+          <div class="test-attr-text"><div class="test-name">Renée A.</div><div class="test-when">Habituée · Sautron</div></div>
+        </div>
+      </article>
+      <article class="test reveal delay-1">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">« Toujours un vrai bonheur de venir passer un bon moment chez les Olives. Bonne humeur, et régalade dans l'assiette. La crème brûlée à la fève tonka est à tomber. »</p>
+        <div class="test-attr">
+          <div class="test-avatar">NO</div>
+          <div class="test-attr-text"><div class="test-name">Nicolas O.</div><div class="test-when">Septembre 2022</div></div>
+        </div>
+      </article>
+      <article class="test reveal delay-2">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">« Bistrot avec une très bonne ambiance, habitués comme nouveaux clients, l'idée des entrées à volonté est top. Une version végétarienne du burger unique — sauce cajun &amp; comté. »</p>
+        <div class="test-attr">
+          <div class="test-avatar">JE</div>
+          <div class="test-attr-text"><div class="test-name">Jérémy E.</div><div class="test-when">Cantine du midi</div></div>
+        </div>
+      </article>
+    </div>
+    <div class="test-source"><strong>4,5 / 5</strong> sur Google · 123 avis · Tripadvisor · Facebook</div>
+  </div>
+</section>
+
+<!-- ============== PRACTICAL ============== -->
+<section class="practical" id="practical">
+  <div class="prac-col hours-col">
+    <span class="eye">Horaires</span>
+    <h2 class="prac-title">Quand <em>venir</em>.</h2>
+    <table class="hours-table-2">
+      <tbody>
+        <tr><td>Lundi → vendredi</td><td>7 h → 20 h</td></tr>
+        <tr class="featured"><td>Service restauration</td><td>11 h 45 → 14 h</td></tr>
+        <tr><td>Bar &amp; café</td><td>Toute la journée</td></tr>
+        <tr><td>Samedi</td><td class="muted">Fermé</td></tr>
+        <tr><td>Dimanche</td><td class="muted">Fermé</td></tr>
+      </tbody>
+    </table>
+    <div class="reservation-box">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <div class="copy">
+        <a href="tel:+33240947710">02 40 94 77 10</a>
+        Un coup de fil suffit, on s'occupe du reste.
+      </div>
+    </div>
+  </div>
+  <div class="prac-col map-col">
+    <span class="eye on-dark">Adresse</span>
+    <h2 class="prac-title">Au cœur de <em>Sautron</em>.</h2>
+    <div class="address-block">
+      <span class="street">14 rue de Bretagne</span>
+      <span class="city">44880 Sautron · Loire-Atlantique</span>
+      <p style="margin-top:14px;color:rgba(250,250,247,.75);font-style:italic">À deux pas de l'église, parking gratuit dans la rue.</p>
+    </div>
+    <div class="map-embed">
+      <iframe
+        src="https://maps.google.com/maps?q=14+rue+de+Bretagne,+44880+Sautron,+France&output=embed&hl=fr&z=16"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="O Bistrot Gourmand — 14 rue de Bretagne, Sautron">
+      </iframe>
+    </div>
+    <div class="map-actions">
+      <a href="https://maps.google.com/?q=14+rue+de+Bretagne+44880+Sautron" target="_blank" rel="noopener" class="btn btn-mustard">Itinéraire Google Maps</a>
+      <a href="tel:+33240947710" class="btn btn-ghost-on-dark">Appeler</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== NEWSLETTER ============== -->
+<section class="newsletter" id="newsletter">
+  <div class="news-inner">
+    <span class="eye">Le carnet</span>
+    <h2 class="news-title">L'ardoise <em>par e-mail</em>.</h2>
+    <p class="news-sub">Une fois par semaine, le menu du jour glissé dans votre boîte. Rien d'autre — promis.</p>
+    <form class="news-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Merci ✓'; this.querySelector('input').value='';">
+      <input type="email" placeholder="votre@adresse.fr" required/>
+      <button type="submit">S'inscrire</button>
+    </form>
+    <div class="news-fine">Pas de spam, désinscription en un clic. ~50 envois par an.</div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-mark">OBG</div>
+      <div class="footer-name">O Bistrot Gourmand</div>
+      <div class="footer-sub">Sautron · depuis 2015</div>
+      <p class="footer-claim">Le bistrot de quartier d'Olivia &amp; Olivier. Cuisine maison, ardoise du jour, accueil simple.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Nous trouver</h4>
+      <p>14 rue de Bretagne<br/>44880 Sautron</p>
+      <a href="tel:+33240947710">02 40 94 77 10</a>
+      <a href="https://maps.google.com/?q=14+rue+de+Bretagne+44880+Sautron" target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+    <div class="footer-col">
+      <h4>Horaires</h4>
+      <p>Lundi → vendredi<br/>7 h → 20 h</p>
+      <p>Service midi<br/>11 h 45 → 14 h</p>
+      <p style="color:rgba(250,250,247,.55);font-style:italic">Fermé samedi &amp; dimanche</p>
+    </div>
+    <div class="footer-col">
+      <h4>Suivre</h4>
+      <a href="https://www.facebook.com/Obistrotgourmandsautron/" target="_blank" rel="noopener">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#newsletter">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-rule">
+    <span>© 2026 O Bistrot Gourmand · Sautron</span>
+    <span style="color:rgba(250,250,247,.4)">Site présenté par Olivia &amp; Olivier</span>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('header');
+  const hero   = document.getElementById('top');
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 24);
+    header.classList.toggle('over-dark', y < hero.offsetHeight - 80);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
